@@ -1,5 +1,5 @@
 {
-  "@context": {
+	"@context": {
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "schema": "https://plinct.com.br/"
@@ -49,6 +49,15 @@
       "rdfs:subClassOf": {
         "@id": "schema:Event"
       }
-    }
+    },
+		{
+		 "@id": "plinct:CivicEvent",
+		 "@type": "rdfs:Class",
+		 "rdfs:comment": "Type of evento that promoted by administrative focuses on civism",
+		 "rdfs:label": "CivicEvent",
+		 "rdfs:subClassOf": {
+		   "@id": "schema:Event"
+		 }
+	   }
   ]
 }
