@@ -1,5 +1,5 @@
 <?php
-namespace Plinct\Api\Domain\Schema;
+namespace Plinct\Api\Application\Schema;
 
 class Schema extends SchemaAbstract
 {

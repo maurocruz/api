@@ -6,7 +6,7 @@
   },
   "@graph": [
     {
-      "@id": "schema:TouristService",
+      "@id": "plinct:TouristService",
       "@type": "rdfs:Class",
       "rdfs:comment": "A tourist service provided for organization or person, e.g. tour guide, travel guide, etc",
       "rdfs:label": "TouristService",
@@ -15,16 +15,16 @@
       }
     },
     {
-      "@id": "schema:TourGuide",
+      "@id": "plinct:TourGuide",
       "@type": "rdfs:Class",
       "rdfs:comment": "A service of the tour guide profissional",
       "rdfs:label": "TourGuide",
       "rdfs:subClassOf": {
-        "@id": "schema:TouristService"
+        "@id": "plinct:TouristService"
       }
     },
     {
-      "@id": "schema:WaterPark",
+      "@id": "plinct:WaterPark",
       "@type": "rdfs:Class",
       "rdfs:comment": "A water park provide entertainment with the use of swimming pools, beaches, rivers and waterfalls.",
       "rdfs:label": "WaterPark",
@@ -33,12 +33,21 @@
       }
     },
     {
-      "@id": "schema:VacationRentals",
+      "@id": "plinct:VacationRentals",
       "@type": "rdfs:Class",
       "rdfs:comment": "Type of lodging business that focuses on renting single properties for limited time",
       "rdfs:label": "VacationRentals",
       "rdfs:subClassOf": {
         "@id": "schema:LodgingBusiness"
+      }
+    },
+    {
+      "@id": "plinct:ReligiousEvent",
+      "@type": "rdfs:Class",
+      "rdfs:comment": "Type of evento that promoted by church or religiosous organization focuses on mystical devotion",
+      "rdfs:label": "ReligiousEvent",
+      "rdfs:subClassOf": {
+        "@id": "schema:Event"
       }
     }
   ]

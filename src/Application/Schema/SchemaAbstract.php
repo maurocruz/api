@@ -1,10 +1,10 @@
 <?php
-namespace Plinct\Api\Domain\Schema;
+namespace Plinct\Api\Application\Schema;
 
 class SchemaAbstract
 {
-	const SCHEMA_PLINCT = __DIR__.'/schemasJson/plinct.json';
-	const SCHEMA_ORG = __DIR__.'/schemasJson/schemaorg-current-http.jsonld';
+	const SCHEMA_PLINCT = __DIR__.'/../../Infrastructure/Schema/plinct-current.jsonld';
+	const SCHEMA_ORG = __DIR__.'/../../Infrastructure/Schema/schemaorg-current-https.jsonld';
 	/**
 	 * @var array
 	 */
@@ -77,4 +77,5 @@ class SchemaAbstract
 
 		$this->setGraph($graph);
 	}
+
 }

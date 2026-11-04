@@ -1,5 +1,6 @@
 <?php
-use Plinct\Api\Request\Schema\Schema;
+
+use Plinct\Api\Application\Schema\Schema;
 use Slim\Routing\RouteCollectorProxy;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Psr\Http\Message\ResponseInterface as Response;
