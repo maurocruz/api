@@ -15,7 +15,6 @@ readonly class WebSiteController
 		private WebSiteCreateUseCase $webSiteCreateUseCase
 	) { }
 
-
 	/**
 	 * @throws ReflectionException
 	 */

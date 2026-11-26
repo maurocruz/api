@@ -5,7 +5,6 @@ namespace Plinct\Api;
 use DI\Bridge\Slim\Bridge;
 use DI\ContainerBuilder;
 use Exception;
-use Plinct\Api\Helper\Helper;
 use Plinct\Api\Request\Request;
 use Plinct\Api\Request\Server\ConnectBd\PDOConnect;
 use Plinct\Api\Request\User\User;

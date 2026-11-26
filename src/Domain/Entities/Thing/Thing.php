@@ -5,6 +5,7 @@ use JsonSerializable;
 use Plinct\Api\Domain\Configuration\ConfigurationDomain;
 use Plinct\Api\Domain\Contracts\EntityInterface;
 use ReflectionClass;
+use ReflectionException;
 
 class Thing implements EntityInterface, JsonSerializable
 {
@@ -72,6 +73,7 @@ class Thing implements EntityInterface, JsonSerializable
 
 	/**
 	 * @return array
+	 * @throws ReflectionException
 	 */
 	public function jsonSerialize(): array
 	{
