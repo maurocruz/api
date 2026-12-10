@@ -22,6 +22,8 @@ class ImageObject extends MediaObject
 		$this->idimageObject = $value['idimageObject'] ?? null;
 		$this->creativeWork = $value['creativeWork'] ?? null;
 		$this->mediaObject = $value['mediaObject'] ?? null;
+		$this->caption = $value['caption'] ?? null;
+		$this->representativeOfPage = $value['representativeOfPage'] ?? null;
 	}
 
 	public function getId(): ?int
