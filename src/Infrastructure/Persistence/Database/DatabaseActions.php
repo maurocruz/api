@@ -28,6 +28,27 @@ class DatabaseActions extends Crud
 		return $data->render();
 	}
 
+	public function installDatabase(): array
+	{
+		$structureFiles = [
+			'user.sql',
+			'thing.sql',
+			'place.sql',
+			'person.sql',
+			'contactPoint.sql',
+			'creativeWork.sql',
+			'mediaObject.sql',
+			'imageObject.sql',
+		];
+		foreach ($structureFiles as $structureFile) {
+			$path = __DIR__ . '/Structure/' . $structureFile;
+			$installedTables = $this->run(file_get_contents($path));
+			if ($installedTables !== []) {
+				break;
+			}
+		}
+		return $installedTables;
+	}
 
 	public function createRelationship(string $idHasPart, string $typeHasPart, string $idIsPartOf, string $typeIspartOf, string $caption = '', int $position = 0, int $representativeOfPage = 0): array
 	{

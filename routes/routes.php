@@ -1,7 +1,6 @@
 <?php
 
 use Plinct\Api\Http\Controller\HomeController;
-use Plinct\Api\Http\Middleware\PermissioMiddleware;
 use Slim\Routing\RouteCollectorProxy;
 
 return function (RouteCollectorProxy $route) {
@@ -15,6 +14,9 @@ return function (RouteCollectorProxy $route) {
 		// HOME
 		$route->get('', HomeController::class);
 
+		// CONFIGURATION
+		(require_once __DIR__ . '/configRoute.php')($route);
+
 		// AUTH
 		(require __DIR__ . '/authRoute.php')($route);
 
@@ -27,8 +29,6 @@ return function (RouteCollectorProxy $route) {
 		// MODULES
 		(require_once __DIR__ . '/entityRoutes.php')($route);
 
-		// CONFIGURATION
-		(require_once __DIR__ . '/configRoute.php')($route);
 
 	});
 };

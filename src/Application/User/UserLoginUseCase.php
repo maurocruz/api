@@ -3,6 +3,7 @@ namespace Plinct\Api\Application\User;
 
 use Plinct\Api\Domain\Configuration\ConfigurationDomain;
 use Plinct\Api\Infrastructure\Persistence\Database\DatabaseActions;
+use ReflectionException;
 
 readonly class UserLoginUseCase
 {
@@ -10,6 +11,9 @@ readonly class UserLoginUseCase
 		private DatabaseActions $databaseActions
 	) { }
 
+	/**
+	 * @throws ReflectionException
+	 */
 	public function login(array $params): array
 	{
 		$email = $params['email'] ?? null;

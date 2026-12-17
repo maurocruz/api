@@ -6,6 +6,7 @@ use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 use Plinct\Api\Application\Support\SanitizeParams;
 use Plinct\Api\Infrastructure\Persistence\Database\DatabaseActions;
+use ReflectionException;
 
 readonly class AuthenticationUseCase
 {
@@ -13,6 +14,9 @@ readonly class AuthenticationUseCase
 		private DatabaseActions $databaseActions
 	) { }
 
+	/**
+	 * @throws ReflectionException
+	 */
 	public function register(array $params): array
 	{
 		// SANITIZE PARAMS

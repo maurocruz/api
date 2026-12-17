@@ -4,6 +4,7 @@ namespace Plinct\Api\Application\User;
 use Plinct\Api\Application\Support\SanitizeParams;
 use Plinct\Api\Domain\User\UserLogged;
 use Plinct\Api\Infrastructure\Persistence\Database\DatabaseActions;
+use ReflectionException;
 
 readonly class UserPrivilegesUseCase
 {
@@ -12,6 +13,10 @@ readonly class UserPrivilegesUseCase
 	) { }
 
 	// READ
+
+	/**
+	 * @throws ReflectionException
+	 */
 	public function read(array $queryParam): array
 	{
 		// SANITIZE PARAMS
@@ -21,6 +26,10 @@ readonly class UserPrivilegesUseCase
 	}
 
 	// CREATE
+
+	/**
+	 * @throws ReflectionException
+	 */
 	public function create(array $parseBody): array
 	{
 		// SANITIZE PARAMS

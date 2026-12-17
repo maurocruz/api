@@ -38,7 +38,6 @@ readonly class EntityUpdateUseCase extends ThingUpdateUseCase
 		if (!$entity) {
 			return ['status' => false, 'message'=>'Module not found', 'data'=> []];
 		}
-
 		// ATUALIZAR DEPENDÊNCIAS, SE HOUVER
 		$moduleName = ucfirst($type);
 		$results = $this->updateDependencies($moduleName, $sanitizedParams, $idthing);

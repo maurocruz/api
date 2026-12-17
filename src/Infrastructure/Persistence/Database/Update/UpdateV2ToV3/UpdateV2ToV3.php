@@ -6,7 +6,7 @@ use Plinct\Api\Infrastructure\Persistence\Database\ConnectDB;
 
 class UpdateV2ToV3
 {
-	private const string SQL_FILE_ERROR_MESSAGE = 'Error in file';
+	private const SQL_FILE_ERROR_MESSAGE = 'Error in file';
 
 	/**
 	 * @throws Exception

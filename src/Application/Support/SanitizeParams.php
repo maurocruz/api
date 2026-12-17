@@ -47,13 +47,15 @@ class SanitizeParams
 		return $newParams;
 	}
 
-	/**
-	 * @param string $email
-	 * @return string|null
-	 */
-	public static function validateEmail(string $email): ?string
+	public static function validateName(string $name, int $lenght = 5): bool|string {
+		if (strlen($name) < $lenght) {
+			return "'O nome deve ter no mínimo 5 caracteres'";
+		}
+		return true;
+	}
+	public static function validateEmail(string $email): bool|string
 	{
-		return filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : null;
+		return filter_var($email, FILTER_VALIDATE_EMAIL) ? true : "O email deve ser válido";
 	}
 
 	public static function validateUrl(string $url): ?string
@@ -68,7 +70,7 @@ class SanitizeParams
 
 	public static function validatePassword(string $password): bool|string
 	{
-		return preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/', $password)
+		return preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d\s])[A-Za-z\d\W_]{8,20}$/", $password)
 			? true :
 			"'A senha deve ter no mínimo 8 caracteres, incluindo pelo menos uma letra maiúscula, uma letra minúscula, um número e um caractere especial.'";
 	}

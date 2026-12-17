@@ -18,15 +18,28 @@ readonly class ResetPasswordUseCase
 	) { }
 
 	/**
-	 * @throws RandomException|ReflectionException
+	 * @throws RandomException
+	 * @throws ReflectionException
 	 */
 	public function resetPassword(array $parseBody): array
 	{
 		// SANITIZE PARAMS
 		$parseBody = SanitizeParams::sanitize('reset_password', $parseBody);
-		$email = SanitizeParams::validateEmail($parseBody['email'] ?? null);
+		$email = $parseBody['email'] ?? null;
+
+		$emailError = SanitizeParams::validateEmail($email);
+		if ($emailError !== true) {
+			return ['status'=>false, 'message'=>$emailError];
+		}
+
 		$mailHost = SanitizeParams::validateSmtp($parseBody['mailHost'] ?? $_ENV['MAIL_HOST'] ?? null);
-		$mailUsername = SanitizeParams::validateEmail($parseBody['mailUsername'] ?? $_ENV['MAIL_USERNAME'] ?? null);
+		$mailUsername = $parseBody['mailUsername'] ?? $_ENV['MAIL_USERNAME'] ?? null;
+
+		$emailUsernameError = SanitizeParams::validateEmail($mailUsername);
+		if ($emailUsernameError !== true) {
+			return ['status'=>false, 'message'=>$emailUsernameError];
+		}
+
 		$mailPassword = $parseBody['mailPassword'] ?? $_ENV['MAIL_PASSWORD'] ?? null;
 		$urlToResetPassword = SanitizeParams::validateUrl($parseBody['urlToResetPassword'] ?? $_ENV['URL_TO_RESET_PASSWORD'] ?? null);
 

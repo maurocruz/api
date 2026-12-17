@@ -65,6 +65,8 @@ readonly class GlobalMiddleware implements MiddlewareInterface
 		$schema = $request->getUri()->getScheme();
 		$host = $schema."://".$request->getUri()->getHost();
 		$this->configurationDomain->setHost($_ENV['SITE_URL'] ?? $settings['host'] ?? $host);
+		$this->configurationDomain->setDatabase($database);
+		$this->configurationDomain->setTables($showTables);
 
 		return $handler->handle($request);
 	}

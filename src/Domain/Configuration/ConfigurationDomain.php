@@ -13,6 +13,8 @@ class ConfigurationDomain
 	private const SCHEMA_ORG = "https://schema.org";
 
 	private static string $host;
+	private static string $database;
+	private static array $tables;
 
 	public static function setHost(string $host): void
 	{
@@ -22,6 +24,38 @@ class ConfigurationDomain
 	public static function getHost(): string
 	{
 		return self::$host;
+	}
+
+	/**
+	 * @param string $database
+	 */
+	public static function setDatabase(string $database): void
+	{
+		self::$database = $database;
+	}
+
+	/**
+	 * @return string
+	 */
+	public static function getDatabase(): string
+	{
+		return self::$database;
+	}
+
+	/**
+	 * @param array $tables
+	 */
+	public static function setTables(array $tables): void
+	{
+		self::$tables = $tables;
+	}
+
+	/**
+	 * @return array
+	 */
+	public static function getTables(): array
+	{
+		return self::$tables;
 	}
 
 	/**

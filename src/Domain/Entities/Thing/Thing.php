@@ -12,18 +12,19 @@ class Thing implements EntityInterface, JsonSerializable
 	public const IS_MODULE = false;
 	public const DEPENDENCIES = [];
 
+	protected ?int $idthing;
 	public string $type;
 	public ?string $additionalType = null;
 	public ?string $alternateName = null;
 	public ?string $description = null;
 	public ?string $disambiguatingDescription = null;
+	public ?array $identifier = null;
 	public ?string $image = null;
 	public ?string $mainEntityOfPage = null;
 	public ?string $name = null;
 	public ?string $sameAs = null;
 	public ?string $url = null;
 	public ?array $aggregateRating = null;
-	protected ?int $idthing;
 	protected ?string $dateRegistered = null;
 	protected ?string $lastModified = null;
 	private bool $isCount;
@@ -41,6 +42,7 @@ class Thing implements EntityInterface, JsonSerializable
 		$this->lastModified = $value['lastModified'] ?? null;
 		$this->description = $value['description'] ?? null;
 		$this->disambiguatingDescription = $value['disambiguatingDescription'] ?? null;
+		$this->identifier = $value['identifier'] ?? null;
 		$this->image = $value['image'] ?? null;
 		$this->mainEntityOfPage = $value['mainEntityOfPage'] ?? null;
 		$this->sameAs = $value['sameAs'] ?? null;
@@ -107,6 +109,16 @@ class Thing implements EntityInterface, JsonSerializable
 			$name = $property->getName();
 			if ($name === 'type') {
 				$name = '@type';
+			}
+
+			// SE EXISTE IDENTIFIER
+			if ($name === 'identifier') {
+				if (is_array($value)) {
+					foreach ($value as $identifier) {
+						$data['identifier'][] = ["@type" => "PropertyValue", "name" => $identifier['name'], "value" => $identifier['value']];
+					}
+				}
+				continue;
 			}
 
 			// SE A PROPRIEDADE PROTEGIDA COLOCA EM IDENTIFIER
